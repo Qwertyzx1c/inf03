@@ -50,11 +50,6 @@ if ($conn->connect_error) {
             $work = $_POST['personel'];
             $sql = "SELECT * FROM personel WHERE status = '$work'";
             $result = mysqli_query($conn, $sql);
-
-            if (!$result) {
-                die(mysqli_error($conn));
-            }
-
             while ($row = mysqli_fetch_assoc($result)) {
                 echo "<tr>";
                 echo "<td>" . $row['id'] . "</td>";
@@ -75,15 +70,26 @@ if ($conn->connect_error) {
             <li>Wypadek drogowy</li>
             <li>Pożar</li>
             <li>Kolizja</li>
+            <?php
+                if (isset($_POST['id_osoby'])) {
+                    $id = $_POST['id_osoby'];
+                    $sql = "SELECT p.id, p.nazwisko FROM personel p LEFT JOIN rejestr r ON p.id = r.id_personel WHERE r.id_personel IS NULL;";
+                    $result = mysqli_query($conn, $sql);
+                    while ($list = mysqli_fetch_assoc($result)) {
+                        echo "<ul>";
+                        echo "<li>" . $list['id']."&nbsp;". $list['nazwisko'] . "</li>";
+                        echo "</ul>";
+                    }
+                }
+            ?>
         </ol>
 
         <form action="#" method="POST">
             <label for="id_osoby">
                 Wybierz id osoby z listy:
+
             </label>
-
             <input type="number" name="id_osoby" id="id_osoby">
-
             <button>Dodaj zgłoszenie</button>
         </form>
     </section>
