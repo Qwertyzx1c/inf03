@@ -67,9 +67,6 @@ if ($conn->connect_error) {
         <h2>Nowe zgłoszenie</h2>
 
         <ol>
-            <li>Wypadek drogowy</li>
-            <li>Pożar</li>
-            <li>Kolizja</li>
             <?php
                 if (isset($_POST['id_osoby'])) {
                     $id = $_POST['id_osoby'];
@@ -89,6 +86,13 @@ if ($conn->connect_error) {
                 Wybierz id osoby z listy:
 
             </label>
+            <?php
+            if (isset($_POST['id_osoby'])) {
+                $id = $_POST['id_osoby'];
+                $sql = "INSERT INTO rejestr (id_personel, id_pojazd, data) VALUES (1, 14, CURRENT_TIMESTAMP);";
+                $result = mysqli_query($conn, $sql);
+            }
+            ?>
             <input type="number" name="id_osoby" id="id_osoby">
             <button>Dodaj zgłoszenie</button>
         </form>
