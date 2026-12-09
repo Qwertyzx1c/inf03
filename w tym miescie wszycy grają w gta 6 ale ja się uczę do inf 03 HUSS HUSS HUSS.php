@@ -22,16 +22,17 @@ if ($conn->connect_error) {
 <main>
 <section class="lewa">
     <h2>Personel</h2>
-    <form action="#" method="POST">
-        <label>
+    <form action="#" method="POST" id="per">
+        <label id="Po">
             <input type="radio" name="personel" value="Policjant" checked>
-            Policjant
-
+            <p>Policjant</p>
+        </label>
+        <label id="Ra">
             <input type="radio" name="personel" value="Ratownik">
-            Ratownik
+            <p>Ratownik</p>
+        </label>
 
             <button name="submit">Pokaż</button>
-        </label>
     </form>
     <?php
     if (isset($_POST['submit'])) {
@@ -68,7 +69,7 @@ if ($conn->connect_error) {
 
         <ol>
             <?php
-                $sql = "SELECT p.id, p.nazwisko FROM personel p LEFT JOIN rejestr r ON p.id = r.id_personel WHERE r.id_personel IS NULL;";
+                $sql = "SELECT p.id, p.nazwisko FROM personel p LEFT JOIN rejestr r ON p.id = r.id_personel WHERE r.id_personel IS NULL";
                 $result = mysqli_query($conn, $sql);
                 while ($list = mysqli_fetch_assoc($result)) {
                     echo "<ol>";
@@ -79,19 +80,19 @@ if ($conn->connect_error) {
         </ol>
 
         <form action="#" method="POST">
-            <label for="id_osoby">
+            <label>
                 Wybierz id osoby z listy:
 
+                <input type="number" name="id_osoby" id="id_osoby" required>
             </label>
+            <button name="submit2">Dodaj zgłoszenie</button>
             <?php
-            if (isset($_POST['id_osoby'])) {
+            if (isset($_POST['submit2'])) {
                 $id = $_POST['id_osoby'];
-                $sql = "INSERT INTO rejestr (id_personel, id_pojazd, data) VALUES (1, 14, CURRENT_TIMESTAMP);";
+                $sql = "INSERT INTO rejestr (id_personel, id_pojazd, data) VALUES ($id, 14, CURRENT_TIMESTAMP)";
                 $result = mysqli_query($conn, $sql);
             }
             ?>
-            <input type="number" name="id_osoby" id="id_osoby">
-            <button>Dodaj zgłoszenie</button>
         </form>
     </section>
 </main>
