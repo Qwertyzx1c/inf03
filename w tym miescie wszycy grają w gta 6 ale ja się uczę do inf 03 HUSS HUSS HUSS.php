@@ -68,15 +68,12 @@ if ($conn->connect_error) {
 
         <ol>
             <?php
-                if (isset($_POST['id_osoby'])) {
-                    $id = $_POST['id_osoby'];
-                    $sql = "SELECT p.id, p.nazwisko FROM personel p LEFT JOIN rejestr r ON p.id = r.id_personel WHERE r.id_personel IS NULL;";
-                    $result = mysqli_query($conn, $sql);
-                    while ($list = mysqli_fetch_assoc($result)) {
-                        echo "<ul>";
-                        echo "<li>" . $list['id']."&nbsp;". $list['nazwisko'] . "</li>";
-                        echo "</ul>";
-                    }
+                $sql = "SELECT p.id, p.nazwisko FROM personel p LEFT JOIN rejestr r ON p.id = r.id_personel WHERE r.id_personel IS NULL;";
+                $result = mysqli_query($conn, $sql);
+                while ($list = mysqli_fetch_assoc($result)) {
+                    echo "<ol>";
+                    echo "<li>" . $list['id']."&nbsp;". $list['nazwisko'] . "</li>";
+                    echo "</ol>";
                 }
             ?>
         </ol>
