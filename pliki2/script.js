@@ -2,7 +2,7 @@ function dodaj() {
     let pole = document.getElementById("zadanie");
     let tekst = pole.value;
 
-    if (tekst !== "") {
+    if (tekst !== "" && text.trim().length > 0) {
         let element = document.createElement("li");
         element.innerHTML = tekst +
             ' <button onclick="wykonaj(this)">Wykonane</button>';
