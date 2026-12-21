@@ -1,2 +1,4 @@
 SELECT nazwa, ilosc FROM leki WHERE jednostka = "szt.";
 SELECT imie, nazwisko, rokUr FROM pacjenci WHERE rokUr > 2000 AND imie LIKE "%a";
+SELECT t.typ, COUNT(l.nazwa) FROM typy t INNER JOIN leki l ON t.idTypy = l.idTypy GROUP BY typ ORDER BY typ ASC;
+CREATE USER 'Lekarz'@'localhost' IDENTIFIED BY 'Lek@rz';
